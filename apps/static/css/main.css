@@ -1,0 +1,136 @@
+body {
+    margin: 15px;
+    font-family: Georgia, serif;
+    background-color: white;
+}
+#link1-box {
+    background-color: #98e0a8;
+    padding: 15px;
+    text-align: center;
+}
+#link2-box {
+    background-color: #5a5a5a;
+    padding: 15px;
+    text-align: center;
+}
+#link3-box {
+    background-color: black;
+    padding: 15px;
+    text-align: center;
+}
+.link1, .link2, .link3 {
+    display: block;
+    text-decoration: underline;
+    font-size: 28px;
+}
+.link1:link {
+    color: red;
+}
+.link1:visited {
+    color: darkred;
+}
+.link1:hover {
+    color: blue;
+}
+.link1:active {
+    color: yellow;
+}
+.link2:link {
+    color: gold;
+}
+.link2:visited {
+    color: orange;
+}
+.link2:hover {
+    color: white;
+}
+.link2:active {
+    color: red;
+}
+.link3:link {
+    color: white;
+}
+.link3:visited {
+    color: lightgray;
+}
+.link3:hover {
+    color: cyan;
+}
+.link3:active {
+    color: yellow;
+}
+.format-title {
+    color: green;
+    background-color: #ece9d2;
+    padding: 10px;
+    font-weight: bold;
+}
+.listing-title {
+    background-color: #6ea7ac;
+    color: white;
+    padding: 10px;
+    font-weight: bold;
+}
+
+ul, ol {
+    font-size: 18px;
+    line-height: 1.3;
+}
+.fruit-title {
+    text-align: center;
+    font-size: 18px;
+    line-height: 1.2;
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+.fruits-table {
+    margin: 0 auto 25px auto;
+    border-collapse: collapse;
+    font-size: 16px;
+}
+
+.fruits-table th,
+.fruits-table td {
+    border: 1px solid gray;
+    padding: 4px 8px;
+    text-align: center;
+}
+
+.camel-title {
+    text-align: center;
+    font-size: 16px;
+    margin-bottom: 2px;
+}
+
+.camel-table {
+    width: 72%;
+    margin: 0 auto;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+.camel-table th,
+.camel-table td {
+    border: 1px solid gray;
+    padding: 3px 8px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.camel-header {
+    height: 80px;
+    font-weight: bold;
+}
+
+.image-cell {
+    width: 185px;
+}
+
+.desert-img {
+    width: 155px;
+    height: 120px;
+    display: block;
+    margin: 0 auto;
+    object-fit: cover;
+}
