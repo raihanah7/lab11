@@ -11,4 +11,5 @@ urlpatterns = [
     path('html5/text/formatting', views.text_formatting, name='text_formatting'),
     path('html5/listing', views.listing, name='listing'),
     path('html5/tables', views.tables, name='tables'),
+    path('search', views.search_books, name='search_books'),
 ]
