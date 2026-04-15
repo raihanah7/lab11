@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 3</title>
+</head>
+<body>
+    <h1>Books with edition <= 3 and no "qu" in title/author</h1>
+
+    {% for book in books %}
+        <p>{{ book.title }} - {{ book.author }} - {{ book.price }} - {{ book.edition }}</p>
+    {% empty %}
+        <p>No books found.</p>
+    {% endfor %}
+</body>
+</html>
