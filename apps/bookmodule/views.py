@@ -1,7 +1,7 @@
 from django.shortcuts import render
 from django.http import HttpResponse
 from django.db.models import Q, Count, Sum, Avg, Max, Min
-from .models import Book, Address, Student
+from .models import Book, Address, Student, Publisher
 
 
 def __getBooksList():
@@ -57,7 +57,7 @@ def index2(request, val1=0):
     return HttpResponse("value1 = " + str(val1))
 
 
-def viewbook(request, bookId):
+def view_one_book(request, bookId):
     return render(request, 'bookmodule/one_book.html')
 
 
@@ -77,11 +77,11 @@ def text_formatting(request):
     return render(request, 'bookmodule/html5/text_formatting.html')
 
 
-def listing(request):
+def html5_listing(request):
     return render(request, 'bookmodule/html5/listing.html')
 
 
-def tables(request):
+def html5_tables(request):
     return render(request, 'bookmodule/html5/tables.html')
 
 
@@ -94,14 +94,8 @@ def simple_query(request):
 # Lab 7 Complex Query
 def complex_query(request):
     mybooks = Book.objects.filter(
-        author__isnull=False
-    ).filter(
         title__icontains='and'
-    ).filter(
-        edition__gte=2
-    ).exclude(
-        price__lte=100
-    )[:10]
+    )
 
     if len(mybooks) >= 1:
         return render(request, 'bookmodule/bookList.html', {'books': mybooks})
@@ -118,15 +112,15 @@ def lab8_task1(request):
 # Lab 8 Task 2
 def lab8_task2(request):
     books = Book.objects.filter(
-        Q(edition__gt=3) & (Q(title__icontains='qu') | Q(author__icontains='qu'))
+        Q(title__icontains='qu')
     )
     return render(request, 'bookmodule/task2.html', {'books': books})
 
 
 # Lab 8 Task 3
 def lab8_task3(request):
-    books = Book.objects.filter(
-        Q(edition__lte=3) & ~Q(title__icontains='qu') & ~Q(author__icontains='qu')
+    books = Book.objects.exclude(
+        Q(title__icontains='qu')
     )
     return render(request, 'bookmodule/task3.html', {'books': books})
 
@@ -153,3 +147,62 @@ def lab8_task5(request):
 def lab8_task7(request):
     cities = Address.objects.annotate(student_count=Count('students'))
     return render(request, 'bookmodule/task7.html', {'cities': cities})
+
+
+# Lab 9 Task 1
+def lab9_task1(request):
+    books = Book.objects.all()
+    total_quantity = Book.objects.aggregate(total=Sum('quantity'))['total'] or 0
+
+    for book in books:
+        if total_quantity > 0:
+            book.percentage_availability = round((book.quantity / total_quantity) * 100, 2)
+        else:
+            book.percentage_availability = 0
+
+    return render(request, 'bookmodule/lab9_task1.html', {'books': books})
+
+
+# Lab 9 Task 2
+def lab9_task2(request):
+    publishers = Publisher.objects.annotate(
+        total_book_stock=Sum('book__quantity')
+    )
+    return render(request, 'bookmodule/lab9_task2.html', {'publishers': publishers})
+
+
+# Lab 9 Task 3
+def lab9_task3(request):
+    publishers = Publisher.objects.annotate(
+        oldest_book_date=Min('book__pubdate')
+    )
+    return render(request, 'bookmodule/lab9_task3.html', {'publishers': publishers})
+
+
+# Lab 9 Task 4
+def lab9_task4(request):
+    publishers = Publisher.objects.annotate(
+        avg_price=Avg('book__price'),
+        min_price=Min('book__price'),
+        max_price=Max('book__price')
+    )
+    return render(request, 'bookmodule/lab9_task4.html', {'publishers': publishers})
+
+
+# Lab 9 Task 5
+def lab9_task5(request):
+    publishers = Publisher.objects.annotate(
+        high_rated_books_count=Count('book', filter=Q(book__rating__gte=4))
+    )
+    return render(request, 'bookmodule/lab9_task5.html', {'publishers': publishers})
+
+
+# Lab 9 Task 6
+def lab9_task6(request):
+    publishers = Publisher.objects.annotate(
+        filtered_books_count=Count(
+            'book',
+            filter=Q(book__price__gt=50, book__quantity__lt=5, book__quantity__gte=1)
+        )
+    )
+    return render(request, 'bookmodule/lab9_task6.html', {'publishers': publishers})
