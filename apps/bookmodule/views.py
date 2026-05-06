@@ -1,7 +1,8 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse
 from django.db.models import Q, Count, Sum, Avg, Max, Min
-from .models import Book, Address, Student, Publisher
+from .models import Book, Address, Student, Publisher, Author
+from .forms import BookForm
 
 
 def __getBooksList():
@@ -206,3 +207,128 @@ def lab9_task6(request):
         )
     )
     return render(request, 'bookmodule/lab9_task6.html', {'publishers': publishers})
+
+from .forms import BookForm
+
+
+# =========================
+# Lab 10 - Part 1
+# CRUD without Django Forms
+# =========================
+
+def listbooks_part1(request):
+    books = Book.objects.all()
+    return render(request, 'bookmodule/lab9_part1/listbooks.html', {'books': books})
+
+
+def addbook_part1(request):
+    publishers = Publisher.objects.all()
+    authors = Author.objects.all()
+
+    if request.method == 'POST':
+        publisher_id = request.POST.get('publisher')
+        author_ids = request.POST.getlist('authors')
+
+        publisher = None
+        if publisher_id:
+            publisher = Publisher.objects.filter(id=publisher_id).first()
+
+        book = Book.objects.create(
+            title=request.POST.get('title'),
+            price=request.POST.get('price') or 0,
+            quantity=request.POST.get('quantity') or 1,
+            rating=request.POST.get('rating') or 1,
+            publisher=publisher
+        )
+
+        book.authors.set(author_ids)
+
+        return redirect('books:listbooks_part1')
+
+    return render(request, 'bookmodule/lab9_part1/addbook.html', {
+        'publishers': publishers,
+        'authors': authors
+    })
+
+
+def editbook_part1(request, id):
+    book = get_object_or_404(Book, id=id)
+    publishers = Publisher.objects.all()
+    authors = Author.objects.all()
+    selected_authors = book.authors.all()
+
+    if request.method == 'POST':
+        publisher_id = request.POST.get('publisher')
+        author_ids = request.POST.getlist('authors')
+
+        publisher = None
+        if publisher_id:
+            publisher = Publisher.objects.filter(id=publisher_id).first()
+
+        book.title = request.POST.get('title')
+        book.price = request.POST.get('price') or 0
+        book.quantity = request.POST.get('quantity') or 1
+        book.rating = request.POST.get('rating') or 1
+        book.publisher = publisher
+        book.save()
+
+        book.authors.set(author_ids)
+
+        return redirect('books:listbooks_part1')
+
+    return render(request, 'bookmodule/lab9_part1/editbook.html', {
+        'book': book,
+        'publishers': publishers,
+        'authors': authors,
+        'selected_authors': selected_authors
+    })
+
+
+def deletebook_part1(request, id):
+    book = get_object_or_404(Book, id=id)
+    book.delete()
+    return redirect('books:listbooks_part1')
+
+
+# =========================
+# Lab 10 - Part 2
+# CRUD using Django Forms
+# =========================
+
+def listbooks_part2(request):
+    books = Book.objects.all()
+    return render(request, 'bookmodule/lab9_part2/listbooks.html', {'books': books})
+
+
+def addbook_part2(request):
+    if request.method == 'POST':
+        form = BookForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect('books:listbooks_part2')
+    else:
+        form = BookForm()
+
+    return render(request, 'bookmodule/lab9_part2/addbook.html', {'form': form})
+
+
+def editbook_part2(request, id):
+    book = get_object_or_404(Book, id=id)
+
+    if request.method == 'POST':
+        form = BookForm(request.POST, instance=book)
+
+        if form.is_valid():
+            form.save()
+            return redirect('books:listbooks_part2')
+    else:
+        form = BookForm(instance=book)
+
+    return render(request, 'bookmodule/lab9_part2/editbook.html', {'form': form})
+
+
+def deletebook_part2(request, id):
+    book = get_object_or_404(Book, id=id)
+    book.delete()
+    return redirect('books:listbooks_part2')
