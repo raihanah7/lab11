@@ -1,0 +1,30 @@
+<h1>Lab 11 - Students Many-to-Many List</h1>
+
+<a href="{% url 'books:student2_add' %}">Add New Student</a>
+
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Addresses</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for student in students %}
+    <tr>
+        <td>{{ student.name }}</td>
+        <td>{{ student.age }}</td>
+        <td>
+            {% for address in student.addresses.all %}
+                {{ address.city }}<br>
+            {% empty %}
+                No address selected
+            {% endfor %}
+        </td>
+        <td>
+            <a href="{% url 'books:student2_edit' student.id %}">Edit</a>
+            <a href="{% url 'books:student2_delete' student.id %}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>

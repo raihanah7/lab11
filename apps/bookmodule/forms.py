@@ -1,5 +1,5 @@
 from django import forms
-from .models import Book, Publisher, Author
+from .models import Book, Publisher, Author, Student, Student2, Course
 
 
 class BookForm(forms.ModelForm):
@@ -35,3 +35,30 @@ class BookForm(forms.ModelForm):
         if rating < 1 or rating > 5:
             raise forms.ValidationError("Rating must be between 1 and 5.")
         return rating
+
+
+# Lab 11 - Task 1
+# Student has one address
+class StudentForm(forms.ModelForm):
+    class Meta:
+        model = Student
+        fields = ['name', 'age', 'address']
+
+
+# Lab 11 - Task 2
+# Student can have many addresses
+class Student2Form(forms.ModelForm):
+    class Meta:
+        model = Student2
+        fields = ['name', 'age', 'addresses']
+        widgets = {
+            'addresses': forms.CheckboxSelectMultiple
+        }
+
+
+# Lab 11 - Task 3
+# Course form with image upload
+class CourseForm(forms.ModelForm):
+    class Meta:
+        model = Course
+        fields = ['title', 'description', 'image']

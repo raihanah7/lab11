@@ -1,8 +1,8 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse
 from django.db.models import Q, Count, Sum, Avg, Max, Min
-from .models import Book, Address, Student, Publisher, Author
-from .forms import BookForm
+from .models import Book, Address, Student, Publisher, Author, Address2, Student2, Course
+from .forms import BookForm, StudentForm, Student2Form, CourseForm
 
 
 def __getBooksList():
@@ -211,10 +211,10 @@ def lab9_task6(request):
 from .forms import BookForm
 
 
-# =========================
+
 # Lab 10 - Part 1
-# CRUD without Django Forms
-# =========================
+# without Django Forms
+
 
 def listbooks_part1(request):
     books = Book.objects.all()
@@ -290,10 +290,9 @@ def deletebook_part1(request, id):
     return redirect('books:listbooks_part1')
 
 
-# =========================
+
 # Lab 10 - Part 2
-# CRUD using Django Forms
-# =========================
+
 
 def listbooks_part2(request):
     books = Book.objects.all()
@@ -332,3 +331,118 @@ def deletebook_part2(request, id):
     book = get_object_or_404(Book, id=id)
     book.delete()
     return redirect('books:listbooks_part2')
+
+
+
+# =========================
+# Lab 11 - Task 1
+# Student CRUD with one address
+# =========================
+
+def student_list(request):
+    students = Student.objects.all()
+    return render(request, 'bookmodule/lab11/student_list.html', {'students': students})
+
+
+def student_add(request):
+    if request.method == 'POST':
+        form = StudentForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('books:student_list')
+    else:
+        form = StudentForm()
+
+    return render(request, 'bookmodule/lab11/student_form.html', {'form': form})
+
+
+def student_edit(request, id):
+    student = get_object_or_404(Student, id=id)
+
+    if request.method == 'POST':
+        form = StudentForm(request.POST, instance=student)
+        if form.is_valid():
+            form.save()
+            return redirect('books:student_list')
+    else:
+        form = StudentForm(instance=student)
+
+    return render(request, 'bookmodule/lab11/student_form.html', {'form': form})
+
+
+def student_delete(request, id):
+    student = get_object_or_404(Student, id=id)
+
+    if request.method == 'POST':
+        student.delete()
+        return redirect('books:student_list')
+
+    return render(request, 'bookmodule/lab11/student_delete.html', {'student': student})
+
+
+# =========================
+# Lab 11 - Task 2
+# Student CRUD with many-to-many addresses
+# =========================
+
+def student2_list(request):
+    students = Student2.objects.all()
+    return render(request, 'bookmodule/lab11/student2_list.html', {'students': students})
+
+
+def student2_add(request):
+    if request.method == 'POST':
+        form = Student2Form(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('books:student2_list')
+    else:
+        form = Student2Form()
+
+    return render(request, 'bookmodule/lab11/student2_form.html', {'form': form})
+
+
+def student2_edit(request, id):
+    student = get_object_or_404(Student2, id=id)
+
+    if request.method == 'POST':
+        form = Student2Form(request.POST, instance=student)
+        if form.is_valid():
+            form.save()
+            return redirect('books:student2_list')
+    else:
+        form = Student2Form(instance=student)
+
+    return render(request, 'bookmodule/lab11/student2_form.html', {'form': form})
+
+
+def student2_delete(request, id):
+    student = get_object_or_404(Student2, id=id)
+
+    if request.method == 'POST':
+        student.delete()
+        return redirect('books:student2_list')
+
+    return render(request, 'bookmodule/lab11/student2_delete.html', {'student': student})
+
+
+# =========================
+# Lab 11 - Task 3
+# Course with image upload
+# =========================
+
+def course_list(request):
+    courses = Course.objects.all()
+    return render(request, 'bookmodule/lab11/course_list.html', {'courses': courses})
+
+
+def course_add(request):
+    if request.method == 'POST':
+        form = CourseForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            return redirect('books:course_list')
+    else:
+        form = CourseForm()
+
+    return render(request, 'bookmodule/lab11/course_form.html', {'form': form})

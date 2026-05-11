@@ -39,4 +39,21 @@ urlpatterns = [
     path('lab9_part2/addbook', views.addbook_part2, name='addbook_part2'),
     path('lab9_part2/editbook/<int:id>', views.editbook_part2, name='editbook_part2'),
     path('lab9_part2/deletebook/<int:id>', views.deletebook_part2, name='deletebook_part2'),
+
+
+    # Lab 11 - Task 1
+    path('lab11/students/', views.student_list, name='student_list'),
+    path('lab11/students/add/', views.student_add, name='student_add'),
+    path('lab11/students/edit/<int:id>/', views.student_edit, name='student_edit'),
+    path('lab11/students/delete/<int:id>/', views.student_delete, name='student_delete'),
+
+    # Lab 11 - Task 2
+    path('lab11/students2/', views.student2_list, name='student2_list'),
+    path('lab11/students2/add/', views.student2_add, name='student2_add'),
+    path('lab11/students2/edit/<int:id>/', views.student2_edit, name='student2_edit'),
+    path('lab11/students2/delete/<int:id>/', views.student2_delete, name='student2_delete'),
+
+    # Lab 11 - Task 3
+    path('lab11/courses/', views.course_list, name='course_list'),
+    path('lab11/courses/add/', views.course_add, name='course_add'),
 ]

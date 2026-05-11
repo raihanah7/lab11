@@ -1,0 +1,9 @@
+<h1>Student Many-to-Many Form</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+</form>
+
+<a href="{% url 'books:student2_list' %}">Back</a>

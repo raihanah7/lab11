@@ -45,3 +45,31 @@ class Student(models.Model):
 
     def __str__(self):
         return self.name
+
+
+
+# Lab 11 - Task 2
+class Address2(models.Model):
+    city = models.CharField(max_length=100)
+
+    def __str__(self):
+        return self.city
+
+
+class Student2(models.Model):
+    name = models.CharField(max_length=100)
+    age = models.IntegerField()
+    addresses = models.ManyToManyField(Address2)
+
+    def __str__(self):
+        return self.name
+
+
+# Lab 11 - Task 3
+class Course(models.Model):
+    title = models.CharField(max_length=100)
+    description = models.TextField()
+    image = models.ImageField(upload_to='course_images/')
+
+    def __str__(self):
+        return self.title

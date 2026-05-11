@@ -1,0 +1,25 @@
+<h1>Lab 11 - Courses List</h1>
+
+<a href="{% url 'books:course_add' %}">Add New Course</a>
+
+<table border="1">
+    <tr>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Image</th>
+    </tr>
+
+    {% for course in courses %}
+    <tr>
+        <td>{{ course.title }}</td>
+        <td>{{ course.description }}</td>
+        <td>
+            {% if course.image %}
+                <img src="{{ course.image.url }}" width="150">
+            {% else %}
+                No image
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
